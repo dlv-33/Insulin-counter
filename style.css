@@ -11,12 +11,12 @@ body{
     flex-direction: column;
     align-items: center;
     row-gap: 10px;
-    margin-top: 50px;
+    margin-top: 10px;
     
     margin-inline: auto;
 }
 
-header{
+header, #time{
     font-size: 34px;
     background-color: cornflowerblue;
     box-shadow: inset 0 0 0 1000px rgba(255, 255, 255, 0.5);
@@ -29,22 +29,34 @@ input[type='number']{
     max-width: 130px;
 }
 
-select{
-    width: 150px;
+select, .cell input[type='text']{
+    width: 165px;
 }
 
 .cell{
     width: 310px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-header span{
+.cell input{
+    padding: 3px 5px;
+    box-sizing: border-box;
+}
+
+.cell input[type='text']{
+    width: 165px;
+}
+
+.cell input[type='number']{
+    width: 135px;
+}
+
+header span, #time span{
     color: red;
 }
-#uglK{
-    border-radius: 5px;
-    display: flex;
-    flex-direction: column;
-}
+
 button, #uglK{
     display:block;
     
@@ -71,3 +83,97 @@ button, #uglK{
     border-radius: 10px;
 
 }
+.hidden{display: none !important}
+#set-bl > div{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8x;
+    margin-bottom: 10px;
+}
+#set-bl input{
+    max-width: 100%;
+    font-size: 16px;
+    padding: 6px;
+    box-sizing: border-box;
+}
+#save-bt, #open-set-bl{
+    padding: 10px 24 px;
+    border-radius: 14px;
+    border: 2px solid#759ce6;
+    background-color: cornflowerblue;
+    color: white;
+    font-size: 16px;
+    min-width: 180px;
+    cursor: pointer;
+    box-sizing:border-box;
+}
+
+#open-set-bl img{
+    width: 22 px;
+    height: 22px;
+    display:block;
+}
+input {
+  font-size: 16px;          
+  padding: 10px 14px;        
+  border-radius: 14px;       
+  border: 2px solid #9ab4e8; 
+  outline: none;             
+  box-sizing: border-box;
+}
+input:focus {
+  border-color: cornflowerblue;
+  box-shadow: 0 0 6px rgba(100, 149, 237, 0.5);
+}
+#set-bl h2{
+    font-family: inherit;
+    font-weight: normal;
+}
+#main-bl {
+  width: 95%;
+  max-width: 750px;
+}
+
+.header-group {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  max-width: 95vw;
+  row-gap: 8px;
+}
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 6px;
+}
+#time {
+  flex: none;
+  padding-inline: 12px;
+ 
+}
+#open-set-bl {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+header {
+  width: 100%;
+
+}
+#time, header{
+    font-size: 20px;
+    padding: 6px 20px;
+    border-radius: 16px;
+    white-space: nowrap;
+    box-sizing: border-box;
+    text-align: center;
+}
+

@@ -212,7 +212,7 @@ const products = {
     "Puff pastry with cream": new Product("Пирожное слоеное с кремом", 49),
     "Sponge cake with cream": new Product("Пирожное бисквитное с кремом", 63),
     "Shortbread with cream": new Product("Пирожное песочное с кремом", 52),
-    "Almond cake": new Product("Пирожное миндальное", 53),
+    "Almond pastry": new Product("Пирожное миндальное", 53),
     "Cream puff": new Product("Пирожное заварное с кремом (трубочка)", 48),
     "Sponge cake with fruit filling": new Product("Торт бисквитный с фруктовой начинкой", 61),
     "Puff cake": new Product("Торт слоеный", 42),
@@ -240,37 +240,225 @@ const products = {
 }
 
 const table = document.querySelector(".products")
-const button = document.querySelector("button")
+const button = document.querySelector("#add-btn")
 const header = document.querySelector("header")
-const UglK_input = document.querySelector("#uglK")
 
-let uglK = localStorage.getItem("uglK")
-if (uglK){
-    UglK_input.value = uglK
+// Инициализация времени
+
+const time_span = document.querySelector("#time span")
+let now = new Date()
+var current_time = now.getHours() // Текущий час
+function UpdateTime(){
+    let now = new Date()
+    current_time = now.getHours()
+    time_span.textContent = now.toLocaleTimeString("ru-RU")
+}
+UpdateTime()
+setInterval(UpdateTime, 1000)
+
+//Инициализация счётчиков ФЧИ
+const FcI_u_input = document.querySelector("#FcI_u")
+const FcI_d_input = document.querySelector("#FcI_d")
+const FcI_v_input = document.querySelector("#FcI_v")
+const FcI_n_input = document.querySelector("#FcI_n")
+
+let FcI_u = localStorage.getItem("FcI_u")
+if (FcI_u){
+    FcI_u_input.value = FcI_u
+}
+let FcI_d = localStorage.getItem("FcI_d")
+if (FcI_d){
+    FcI_d_input.value = FcI_d
+}
+let FcI_v = localStorage.getItem("FcI_v")
+if (FcI_v){
+    FcI_v_input.value = FcI_v
+}
+let FcI_n = localStorage.getItem("FcI_n")
+if (FcI_n){
+    FcI_n_input.value = FcI_n
 }
 
-UglK_input.addEventListener("input",()=>{
-    uglK = UglK_input.valueAsNumber
-    localStorage.setItem("uglK", uglK)
+FcI_u_input.addEventListener("input",()=>{
+    FcI_u = FcI_u_input.valueAsNumber
+    localStorage.setItem("FcI_u", FcI_u)
     UpdateIns()
 })
 
+FcI_d_input.addEventListener("input",()=>{
+    FcI_d = FcI_d_input.valueAsNumber
+    localStorage.setItem("FcI_d", FcI_d)
+    UpdateIns()
+})
+
+FcI_v_input.addEventListener("input",()=>{
+    FcI_v = FcI_v_input.valueAsNumber
+    localStorage.setItem("FcI_v", FcI_v)
+    UpdateIns()
+})
+FcI_n_input.addEventListener("input",()=>{
+    FcI_n = FcI_n_input.valueAsNumber
+    localStorage.setItem("FcI_n", FcI_n)
+    UpdateIns()
+})
+
+
+//Инициализация счётчиков УК
+const UglK_u_input = document.querySelector("#uglK_u")
+const UglK_d_input = document.querySelector("#uglK_d")
+const UglK_v_input = document.querySelector("#uglK_v")
+const UglK_n_input = document.querySelector("#uglK_n")
+
+let uglK_u = localStorage.getItem("uglK_u")
+if (uglK_u){
+    UglK_u_input.value = uglK_u
+}
+let uglK_d = localStorage.getItem("uglK_d")
+if (uglK_d){
+    UglK_d_input.value = uglK_d
+}
+let uglK_v = localStorage.getItem("uglK_v")
+if (uglK_v){
+    UglK_v_input.value = uglK_v
+}
+let uglK_n = localStorage.getItem("uglK_n")
+if (uglK_n){
+    UglK_n_input.value = uglK_n
+}
+
+UglK_u_input.addEventListener("input",()=>{
+    uglK_u = UglK_u_input.valueAsNumber
+    localStorage.setItem("uglK_u", uglK_u)
+    UpdateIns()
+})
+
+UglK_d_input.addEventListener("input",()=>{
+    uglK_d = UglK_d_input.valueAsNumber
+    localStorage.setItem("uglK_d", uglK_d)
+    UpdateIns()
+})
+
+UglK_v_input.addEventListener("input",()=>{
+    uglK_v = UglK_v_input.valueAsNumber
+    localStorage.setItem("uglK_v", uglK_v)
+    UpdateIns()
+})
+UglK_n_input.addEventListener("input",()=>{
+    uglK_n = UglK_n_input.valueAsNumber
+    localStorage.setItem("uglK_n", uglK_n)
+    UpdateIns()
+})
+
+
+// Инициализация и обработка ввода текущей Глюкозы. Без текущей глюкозы рассчёт невозможен
+const Gluk_input = document.querySelector("#Gluk")
+
+Gluk_input.addEventListener("input",()=>{
+    UpdateIns()
+})
+
+// Инициализация выпадающего списка подсказок (datalist)
+const datalist = document.getElementById("products-list") || (() => {
+    const dl = document.createElement("datalist")
+    dl.id = "products-list"
+    document.body.appendChild(dl)
+    return dl
+})()
+
+const uniqueProductNames=[...new Set(Object.values(products).map(p => p.name))].sort((a,b)=>a.localeCompare(b, "ru"));
+function updateDatalist(query="") {
+    datalist.innerHTML = "";
+    const cleanQuery = query.trim().toLowerCase();
+    if (!cleanQuery) return;
+    const filtered=uniqueProductNames.filter(name => name.toLowerCase().startsWith(cleanQuery));
+    filtered.forEach(name => {
+        const option= document.createElement("option");
+        option.value = name;
+        datalist.appendChild(option);
+    });
+}
+
 button.addEventListener("click", AddNewProductLine)
 
+function findProduct(name) {
+    if (!name) return null
+    const clean = name.trim().toLowerCase()
+    for (let key in products) {
+        if (products[key].name.toLowerCase() === clean || key.toLowerCase() === clean) {
+            return products[key]
+        }
+    }
+    return null
+}
+
 function getXE(){
+    let gluk = Gluk_input.valueAsNumber
+    if (!gluk){ // Не считаем, если не введена глюкоза. Напоминаем пользователю о необходимости ввести
+        return "ВВЕДИТЕ ГЛЮКОЗУ"
+    }
+
+    let uglK = null // Значение УК
+    if (current_time >= 5 && current_time <= 11 && uglK_u){
+        uglK = uglK_u
+    }
+    else if (current_time >= 12 && current_time <= 17 && uglK_d){
+        uglK = uglK_d
+    }
+    else if (current_time >= 18 && current_time <= 23 && uglK_v){
+        uglK = uglK_v
+    }
+    else if (current_time >= 0 && current_time <= 4 && uglK_n){
+        uglK = uglK_n
+    }
+    if (!uglK || uglK == 0) {
+        return "ВВЕДИТЕ УК"
+    }
+
+    let FcI = null // Значение ФЧИ
+    if (current_time >= 5 && current_time <= 11 && FcI_u){
+        FcI = FcI_u
+    }
+    else if (current_time >= 12 && current_time <= 17 && FcI_d){
+        FcI = FcI_d
+    }
+    else if (current_time >= 18 && current_time <= 23 && FcI_v){
+        FcI = FcI_v
+    }
+    else if (current_time >= 0 && current_time <= 4 && FcI_n){
+        FcI = FcI_n
+    }
+
+    if (!FcI || FcI == 0) {
+        return "ВВЕДИТЕ КЧ"
+    }
+
+    let correct = 0
+    if (gluk > 7){
+        correct = (gluk - 7) / FcI
+    }
+
     let cells = document.querySelectorAll(".cell")
 
     let sum = 0
     cells.forEach(cell => {
-        let product = cell.querySelector("select").value
-        let gramm = cell.querySelector("input").valueAsNumber
+        let productInput = cell.querySelector(".product-input")
+        let grammInput = cell.querySelector(".gramm-input")
+        if (!productInput || !grammInput) return
 
+        let prod = findProduct(productInput.value)
+        let gramm = grammInput.valueAsNumber
 
-        if (gramm && gramm > 0)
-            sum += gramm / 100 * products[product].value
+        if (prod) {
+            productInput.title = `${prod.name}: ${prod.value} г углев. на 100 г`
+        } else {
+            productInput.removeAttribute("title")
+        }
+
+        if (prod && gramm && gramm > 0)
+            sum += gramm / 100 * prod.value
     })
-    let res = sum / 10 * uglK
-    if (res)
+    let res = sum / 10 * uglK  + correct
+    if (res && !isNaN(res))
         return res.toFixed(1)
     else return "НЕТ"
 }
@@ -283,26 +471,64 @@ function AddNewProductLine(){
     let newDiv = document.createElement("div")
     newDiv.classList.add("cell")
 
-    let newSelect = document.createElement("select")
-    newSelect.setAttribute("name", "product")
-    newSelect.id = "p" + table.childNodes.length
-    newSelect.addEventListener("change", UpdateIns)
-
-    Object.keys(products).forEach(element =>{
-        let opt = document.createElement("option")
-        opt.setAttribute("value", element)
-        opt.textContent = products[element].name
-        newSelect.appendChild(opt)
-    })
+    let newProductInput = document.createElement("input")
+    newProductInput.setAttribute("type", "text")
+    newProductInput.setAttribute("name", "product")
+    newProductInput.setAttribute("list", "products-list")
+    newProductInput.setAttribute("placeholder", "Продукт")
+    newProductInput.setAttribute("autocomplete", "off")
+    newProductInput.classList.add("product-input")
+    newProductInput.addEventListener("input", UpdateIns)
+    newProductInput.addEventListener("input", () => {updateDatalist(newProductInput.value);UpdateIns();});
 
     let newInput = document.createElement("input")
     newInput.setAttribute("type", "number")
+    newInput.setAttribute("placeholder", "Граммы")
+    newInput.classList.add("gramm-input")
     newInput.addEventListener("input", UpdateIns)
 
-    newDiv.appendChild(newSelect)
+    newDiv.appendChild(newProductInput)
     newDiv.appendChild(newInput)
 
     table.appendChild(newDiv)
 }
 
+const setBlock = document.getElementById("set-bl");
+const mainBlock = document.getElementById("main-bl");
+const saveBt = document.getElementById("save-bt");
+const openSetBt = document.getElementById("open-set-bl");
+
+
+function checkInitialScreen() {
+  if (FcI_u && FcI_d && FcI_v && FcI_n && uglK_u && uglK_d && uglK_v && uglK_n) {
+    setBlock.classList.add("hidden");
+    mainBlock.classList.remove("hidden");
+  }
+}
+
+saveBt.addEventListener("click", () => {
+
+  if (
+    !FcI_u_input.value||!FcI_d_input.value||!FcI_v_input.value || !FcI_n_input.value 
+    ||!UglK_u_input.value || !UglK_d_input.value ||!UglK_v_input.value ||!UglK_n_input.value
+  ) {
+    alert("Пожалуйста, заполните все 8 параметров (УК и КЧ)!");
+    return;
+  }
+
+
+  setBlock.classList.add("hidden");
+  mainBlock.classList.remove("hidden");
+  window.scrollTo(0, 0);
+  UpdateIns();
+});
+
+openSetBt.addEventListener("click", () => {
+  mainBlock.classList.add("hidden");
+  setBlock.classList.remove("hidden");
+  window.scrollTo(0, 0);
+});
+
+checkInitialScreen();
+UpdateIns()
 AddNewProductLine()
