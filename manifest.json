@@ -1,0 +1,15 @@
+{
+  "name": "InsCalc",
+  "short_name": "InsCalc",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6495ed",
+  "icons": [
+    {
+      "src": "free-icon-life-7296405.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
