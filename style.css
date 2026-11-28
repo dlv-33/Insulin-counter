@@ -211,3 +211,19 @@ html, body {
 .reference table{
     width: auto !important;
 }
+@media (max-width: 450px) {
+  .header-group {
+    width: 94vw;
+  }
+.top-header {
+    width: 100%;
+    justify-content: space-between}
+
+#time {
+    font-size: 16px;
+    padding-inline: 10px;}
+header {
+    font-size: 17px;
+    padding-inline: 10px;
+  }
+}
