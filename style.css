@@ -201,8 +201,9 @@ html, body {
 }
 .reference {
   margin: 30px auto 20px auto;
-  width: 92%;
-  max-width: 800px;
+  width: fit-content;
+  max-width: 92vw;
+  margin:30px auto 20px auto;
 }
 #main-bl>*{
     margin-left: auto !important;
