@@ -254,3 +254,7 @@ html, body {
   min-width: 0 !important;
   box-sizing: border-box !important;
 }
+#set-bl, h2{
+    text-align: center !important;
+    width: 100% !important;
+}
