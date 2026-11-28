@@ -230,6 +230,8 @@ html, body {
     padding: 6px 14px !important;
     width: fit-content !important;
     min-width: none !important;
+    flex: none !important;
+    display: inline-block !important;
   }
 
   header {
