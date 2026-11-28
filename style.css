@@ -244,3 +244,13 @@ html, body {
     flex-shrink: 0 !important; 
   }
 }
+#set-bl > div {
+  width: 92vw !important;
+  max-width: 450px !important;
+  box-sizing: border-box !important;
+}
+#set-bl input {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
