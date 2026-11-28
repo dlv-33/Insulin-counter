@@ -227,9 +227,9 @@ html, body {
 
   #time {
     font-size: 15px !important;
-    padding: 6px 10px !important;
-    flex: 1 !important;
-    min-width: 0 !important;
+    padding: 6px 14px !important;
+    width: fit-content !important;
+    min-width: none !important;
   }
 
   header {
