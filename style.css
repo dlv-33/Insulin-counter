@@ -244,7 +244,7 @@ html, body {
     flex-shrink: 0 !important; 
   }
 }
-#set-bl > div {
+#set-bl, #set-bl > div {
   width: 92vw !important;
   max-width: 450px !important;
   box-sizing: border-box !important;
